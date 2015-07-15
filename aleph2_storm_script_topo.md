@@ -3,6 +3,7 @@
 ### JavaScriptTopology
 
 This is an example of using the  **JavaScriptBolt** to do some custom string processing in javascript. An  IP-number is split into network and subnet part. The script functions check() and splitI{ are used to process the data.
+The ReducerCounterBolt uses the results from the JavaScriptBolt to count occurrences of IP nuumber networks and emits the data.
 
 ### JavaScriptTopology2
 This is a more elaborate example of using a more generic **JavaScriptMapperBolt** and **JavaScriptFolderBolt**.
