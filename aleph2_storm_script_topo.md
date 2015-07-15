@@ -27,8 +27,8 @@ Since the internal state is modified based on a timestamp the _**function reset(
 
 The _**store() function**_ stores the folded data  in an internal map.
 
-Every time the timer spouts send a timer message to the javaScriptFolderBoltm the function allEntries() is used to retrieve the internal  _map objects containing the current state.
-The Bolt then iterates over the map entries and calls _**checkEmit() and/or reset() **_ to check if data is ready to be emitted.
+Every time the timer spouts send a timer message to the JavaScriptFolderBolt the _**function allEntries()**_ is used to retrieve the internal  _map objects containing the current state.
+The Bolt then iterates over the map entries and calls _**checkEmit() and/or reset()**_ to check if data is ready to be emitted.
 
 
 
