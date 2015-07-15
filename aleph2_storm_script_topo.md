@@ -31,7 +31,7 @@ The _**store() function**_ stores the folded data  in an internal map.
 Every time the timer spouts send a timer message to the JavaScriptFolderBolt the _**function allEntries()**_ is used to retrieve the internal  _map objects containing the current state.
 The Bolt then iterates over the map entries and calls _**checkEmit() and/or reset()**_ to check if data is ready to be emitted.
 
-
+Additionally the function emit() can be used directly inside Javascript to emit objects.
 
 
 
