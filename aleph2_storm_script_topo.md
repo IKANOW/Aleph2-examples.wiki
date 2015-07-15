@@ -18,7 +18,7 @@ The function returns a java HashMap containing a "mapkey" and json string of "ma
 
 ####  JavaScriptFolderBolt - Javascript functions
 
-The internal _**function fold(mapKey,mapValueJson)**_ is not necessarily intended to be modified my user's java script. It extracts mapped data, retrieves the state and calls the subsequent update and store functions.
+The internal _**function fold(mapKey,mapValueJson)**_ is not necessarily intended to be modified by user's java script. It extracts mapped data, retrieves the state and calls the subsequent update and store functions.
 
 The user specific _** function update(mapKey,state)**_ updates the state and returns a new state object.
 
