@@ -5,7 +5,8 @@
 This is an example of using the  **JavaScriptBolt** to do some custom string processing in javascript. An  IP-number is split into network and subnet part. The script functions check() and splitI{ are used to process the data.
 
 ### JavaScriptTopology2
-
+This is a more elaborate example of using a more generic **JavaScriptMapperBolt** and **JavaScriptFolderBolt**.
+The topoology also uses a **TimerSpout**, additionally to the **TopologyEntryPoinSpout** in order to enable periodic processing of IP number/subnet occurences.
 
 
 
