@@ -17,7 +17,25 @@ The function returns a java HashMap containing a "mapkey" and json string of "ma
 
 ####  JavaScriptFolderBolt - Javascript functions
 
-function fold(mapKey,mapValueJson)
+The internal _**function fold(mapKey,mapValueJson)**_ is not necessarily intended to be modified my user's java script. It extracts mapped data, retrieves the state and calls the subsequent update and store functions.
+
+The user specific _** function update(mapKey,state)**_ updates the state and returns a new state object.
+
+The user specific _**function checkEmit(mapKey,state)**_ checks the state and emits an object as a JSON string if user specific criteria are met. Here a counter is checked bases on a threshold.
+
+Since the internal state is modified based on a timestamp the _**function reset(mapKey)**_ can be used to reset the state after emitting.
+
+The _**store() function**_ stores the folded data  in an internal map.
+
+Every time the timer spouts send a timer message to the javaScriptFolderBoltm the function allEntries() is used to retrieve the internal  _map objects containing the current state.
+The Bolt then iterates over the map entries and calls _**checkEmit() and/or reset() **_ to check if data is ready to be emitted.
+
+
+
+
+
+
+
 
 
 
