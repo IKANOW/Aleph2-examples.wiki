@@ -8,5 +8,7 @@ This is an example of using the  **JavaScriptBolt** to do some custom string pro
 This is a more elaborate example of using a more generic **JavaScriptMapperBolt** and **JavaScriptFolderBolt**.
 The topoology also uses a **TimerSpout**, additionally to the **TopologyEntryPoinSpout** in order to enable periodic processing of IP number/subnet occurences.
 
+![JavaScriptTopology2](https://github.com/IKANOW/Aleph2-examples/blob/master/aleph2_storm_script_topo/model/topology2.png)
+
 
 
