@@ -13,7 +13,7 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 * **aleph2_empty_examples** - currently contains a harvester that simply replies to each request with a "success" indicator and the name of the method called. Used for testing
 * **aleph2_external_harvest_example** - a useful template for a harvester that needs to launch an external application (in particular one that runs in Java, though this isn't necessary)
 * **aleph2_storm_samples** - a fairly functional generic Storm-based harvester that lets users launch and control Storm topologies, together with a set of "throwaway" examples of using it
-* **aleph2_flume_harvester** - an ongoing development that will likely end with a production component ... enables users to build and control Flume components and plugin code (TODO add documentation)
+* **aleph2_flume_harvester** - an ongoing development that will likely end with a production component ... enables users to build and control Flume components and plugin code ([documentation](TBD))
 * **aleph2_hadoop_harvester** - ongoing, will enable users to generate streaming or batch data from a single Hadoop job
 * **aleph2_oozie_harvester** - planned, will enabled users to orchestrate diverse ETL flows using Oooze
 
@@ -21,5 +21,11 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 
 * **aleph2_storm_script_topo** - an ongoing development that will likely end with a production component .. runs a simple map/fold topology controlled by user javascript that can be uploaded or specified per-bucket ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/aleph2_storm_script_topo))
 
+## Batch enrichment examples
 
+* **aleph2_enrichment_utils** - a collection of generic batch enrichment utilities to perform common activities:
+   * JsScriptEngineService (will likely end with a production component): provides a JS engine scripting engine that can be accessed via the JSON config (or by uploading ".js" files as shared libraries) ([documentation](TBD))
+   * SimpleRegexFilterService: (more of a sample for developers to follow) filters out objects that don't match the provided regexes
+   * LookupService: (planned) will enable the incoming data to be joined with data from other buckets via cached lookups (instead of outer joins)
+   * FileDecodingService: (planned) will leverage Tika to convert arbitrary binary and text file formats into JSON
 
