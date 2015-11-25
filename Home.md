@@ -16,6 +16,7 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 * **aleph2_flume_harvester** - an ongoing development that will likely end with a production component ... enables users to build and control Flume components and plugin code ([documentation](TBD))
 * **aleph2_hadoop_harvester** - ongoing, will enable users to generate streaming or batch data from a single Hadoop job
 * **aleph2_oozie_harvester** - planned, will enabled users to orchestrate diverse ETL flows using Oooze
+* **aleph2_logstash_harvester** - an ongoing development that will likely end with a production component ... enables users to build and control multiple Logstash flows independently ([documentation](TBD))
 
 ## Streaming enrichment examples
 
@@ -24,8 +25,8 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 ## Batch enrichment examples
 
 * **aleph2_enrichment_utils** - a collection of generic batch enrichment utilities to perform common activities:
-   * JsScriptEngineService (will likely end with a production component): provides a JS engine scripting engine that can be accessed via the JSON config (or by uploading ".js" files as shared libraries) ([documentation](TBD))
-   * SimpleRegexFilterService: (more of a sample for developers to follow) filters out objects that don't match the provided regexes
-   * LookupService: (planned) will enable the incoming data to be joined with data from other buckets via cached lookups (instead of outer joins)
-   * FileDecodingService: (planned) will leverage Tika to convert arbitrary binary and text file formats into JSON
+   * **JsScriptEngineService**: (will likely end with a production component) provides a JS engine scripting engine that can be accessed via the JSON config (or by uploading ".js" files as shared libraries) ([documentation](TBD))
+   * **SimpleRegexFilterService**: (more of a sample for developers to follow) filters out objects that don't match the provided regexes
+   * **LookupService**: (planned) will enable the incoming data to be joined with data from other buckets via cached lookups (instead of outer joins)
+   * **FileDecodingService**: (planned) will leverage Tika to convert arbitrary binary and text file formats into JSON
 
