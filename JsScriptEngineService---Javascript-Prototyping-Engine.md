@@ -43,7 +43,7 @@ Where:
 
 To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
-```_a2.emit(json_to_promote)```
+`_a2.emit(json_to_promote)`
 
 Where `json_to_promote` can be any of:
 * JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
@@ -52,7 +52,7 @@ Where `json_to_promote` can be any of:
 
 Similarly, the method
 
-```_a2.externalEmit(bucket_full_name, json_to_promote)```
+`_a2.externalEmit(bucket_full_name, json_to_promote)`
 
 Will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
 
