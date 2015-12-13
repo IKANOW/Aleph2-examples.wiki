@@ -25,7 +25,7 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 ## Batch enrichment examples
 
 * **aleph2_enrichment_utils** - a collection of generic batch enrichment utilities to perform common activities:
-   * **JsScriptEngineService**: (will likely end with a production component) provides a JS engine scripting engine that can be accessed via the JSON config (or by uploading ".js" files as shared libraries) ([documentation](TBD))
+   * **JsScriptEngineService**: (will likely end with a production component) provides a JS engine scripting engine that can be accessed via the JSON config (or by uploading ".js" files as shared libraries) ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/JsScriptEngineService---Javascript-Prototyping-Engine))
    * **SimpleRegexFilterService**: (more of a sample for developers to follow) filters out objects that don't match the provided regexes
    * **LookupService**: (planned) will enable the incoming data to be joined with data from other buckets via cached lookups (instead of outer joins)
    * **FileDecodingService**: (planned) will leverage Tika to convert arbitrary binary and text file formats into JSON
