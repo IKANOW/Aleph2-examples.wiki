@@ -1,6 +1,8 @@
 # Overview
 
-This module enables users to write or upload javascript snippets to perform enrichment, analytics, and business logic as part of batch enrichment or analytics jobs
+This module enables users to write or upload javascript snippets to perform enrichment, analytics, and business logic as part of batch enrichment or analytics jobs.
+
+Currently it is only possible to access the data using the (performance optimized but occasionally ungainly) hybrid Java/JS API (See below). In the future there will also be a pure JS interface (which will be slightly slower but will enable more standard-looking/portable code).
 
 # Configuration
 
@@ -33,6 +35,26 @@ Where:
 # Script API
 
 ```function handle_batch_java(json_stream, len, grouping_key)```
+
+* This method must be implemented by the user (either in the script or one of the imports), and is called for each batch of objects, with the following parameters:
+   * `json_stream` - is a (java) iterator of (java) `JsonNode` (in fact `ObjectNode`s)
+   * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
+   * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
+
+To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
+
+```_a2.emit(json_to_promote)```
+
+Where `json_to_promote` can be any of:
+* JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
+* Java `ObjectNode`, in which case it is sent (this is the fastest)
+* JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
+
+Similarly, the method
+
+```_a2.externalEmit(bucket_full_name, json_to_promote)```
+
+Will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
 
 TODO
 
