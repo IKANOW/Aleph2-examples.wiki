@@ -34,14 +34,14 @@ Where:
 
 # Script API
 
-```function handle_batch_java(json_stream, len, grouping_key)```
+* ```function handle_batch_java(json_stream, len, grouping_key)```
 
-* This method must be implemented by the user (either in the script or one of the imports), and is called for each batch of objects, with the following parameters:
-   * `json_stream` - is a (java) iterator of (java) `JsonNode` (in fact `ObjectNode`s)
-   * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
-   * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
+   * This method must be implemented by the user (either in the script or one of the imports), and is called for each batch of objects, with the following parameters:
+      * `json_stream` - is a (java) iterator of (java) `JsonNode` (in fact `ObjectNode`s)
+      * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
+      * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
 
-To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
+* To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
 `_a2.emit(json_to_promote)`
 
@@ -50,7 +50,7 @@ Where `json_to_promote` can be any of:
 * Java `ObjectNode`, in which case it is sent (this is the fastest)
 * JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
 
-Similarly, the method
+* Similarly, the method
 
 `_a2.externalEmit(bucket_full_name, json_to_promote)`
 
