@@ -46,18 +46,18 @@ Where:
       * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
       * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
 
-* To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
+   * To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
-   * `_a2.emit(json_to_promote)`
+      * `_a2.emit(json_to_promote)`
 
-   * Where `json_to_promote` can be any of:
-      * JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
-      * Java `ObjectNode`, in which case it is sent (this is the fastest)
-      * JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
+      * Where `json_to_promote` can be any of:
+         * JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
+         * Java `ObjectNode`, in which case it is sent (this is the fastest)
+         * JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
 
-* Similarly, the method
+   * Similarly, the method
 
-   *`_a2.externalEmit(bucket_full_name, json_to_promote)` will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
+      *`_a2.externalEmit(bucket_full_name, json_to_promote)` will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
 
 TODO
 
