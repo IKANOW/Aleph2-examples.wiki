@@ -6,7 +6,7 @@ Currently it is only possible to access the data using the (performance optimize
 
 # Security considerations
 
-Currently the JS prototyping engine is *not* safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
+Currently the JS prototyping engine is **not** safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
 # Configuration
 
