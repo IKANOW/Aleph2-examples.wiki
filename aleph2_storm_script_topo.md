@@ -1,3 +1,11 @@
+# Overview
+
+This module enables users to build a simple Storm topology (either "in-line enrichment" or "aggregation/alerting based on sliding windows") using Javascript snippets.
+
+# Security considerations
+
+TODO joern
+
 # How to use aleph2_storm_script_topo
 
 ### JavaScriptTopology
