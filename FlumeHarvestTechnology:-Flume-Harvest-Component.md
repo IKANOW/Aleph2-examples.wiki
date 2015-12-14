@@ -11,9 +11,54 @@ Currently the Flume harvesters is **not** safe for non-admin users on secure clu
 Because of its flexibility, Flume has a reasonably complicated per-bucket configuration model. At the top level it looks like this:
 
 ```
+{
+   // (INPUT)
+   "input": {  
+      "spool_dirs": [
+         { /* see below */ }   
+      ]
+   },
+
+   // (BASIC PROCESSING)
+   "flume_config": { /* see below */ },
+   "flume_config_str": string,
+   "flume_config_test_overrides": { /* see below */ },
+   "substitution_prefix": string,
+
+   // (ADVANCED PROCESSING)
+   "morphlines_config": { /* see below */ },
+   "morphlines_config_str": string,
+
+   // OUTPUT
+   "output": {
+      "add_time_with_name" string,   
+
+      // one of:
+      "json": { /* see below */ },
+      "csv": { /* see below */ }
+
+      // (more for debugging)
+      "direct_output": [ string ],
+      "batch_schema": { /* see below */ }
+   }
+}
 ```
 
-TODO more details
+### Input
+
+TODO
+
+### Basic processing
+
+TODO
+
+### Advanced processing
+
+TODO
+
+### Output
+
+TODO 
 
 # Global configuration
 
@@ -27,6 +72,6 @@ In most cases it will not be necessary to apply global configuration, but the fo
 ```
 
 Where:
-* `flume_config_path`: 
-* `flume_service_path`: 
+* `flume_config_path`: the path on the system whether the Flume default configuration is stored
+* `flume_service_path`: the path on the system where the binary (`"flume-ng") resides
 
