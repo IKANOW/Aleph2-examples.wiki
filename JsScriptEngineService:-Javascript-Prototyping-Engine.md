@@ -33,6 +33,7 @@ The `config` parameter has the following format:
 
 Where:
 * The `script` field is a Javascript code snippet that is evaluated when the module is loaded (together with the imports, see below)
+   * Note that if one of the imports defines the callback function (with a custom name, eg "handle_batch_java_DO_SOMETHING", then the script can be as simple as `var handle_batch_java = handle_batch_java_DO_SOMETHING;`)
 * The `imports` is a list of JS files that should be in the classpath, eg in a JAR specified in one of the parent `library_names_or_ids` fields. Each JS file is evaluated (before the `script` script) when the module is loaded.
 * The `config` object is an arbitrary JSON object that is available to the script via the `_a2.config` variable (see below)
 
