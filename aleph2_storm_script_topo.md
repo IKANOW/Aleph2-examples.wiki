@@ -1,10 +1,10 @@
 # Overview
 
-This module enables users to build a simple Storm topology (either "in-line enrichment" or "aggregation/alerting based on sliding windows") using Javascript snippets.
+This module enables users to build a simple Storm topology (either "in-line enrichment" or "aggregation/alerting based on sliding windows") using Javascript snippets. The resulting topology can be inserted into streaming enrichments or analytics with only JSON configuration needed.
 
 # Security considerations
 
-TODO joern
+Currently the JS storm topology engine is not safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
 # How to use aleph2_storm_script_topo
 
