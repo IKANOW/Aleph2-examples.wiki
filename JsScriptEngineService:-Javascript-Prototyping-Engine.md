@@ -4,6 +4,10 @@ This module enables users to write or upload javascript snippets to perform enri
 
 Currently it is only possible to access the data using the (performance optimized but occasionally ungainly) hybrid Java/JS API (See below). In the future there will also be a pure JS interface (which will be slightly slower but will enable more standard-looking/portable code).
 
+# Security considerations
+
+Currently the JS prototyping engine is not safe for non-admin users on a secure cluster. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
+
 # Configuration
 
 The `batch_enrichment_configs` (or `pipeline_element` in `analytic_threads.jobs.config`) should have the following format:
