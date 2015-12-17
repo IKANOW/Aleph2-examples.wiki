@@ -13,7 +13,8 @@ The logstash harvester has a simple configuration:
 {
    "script": string,
    "output_override": string, (optional)
-   "debug_verbosity": boolean (optional)
+   "debug_verbosity": boolean, (optional)
+   "write_settings_override" : WriteSettings (optional)
 }
 ```
 
@@ -25,6 +26,14 @@ Defaults to output logstash results in HDFS ("hdfs"), can be overridden currentl
 
 # Debug Verbosity (debug_verbosity):
 For tests only, defaults to false.  If true adds --debug command line flag to starting logstash tests, otherwise adds --verbose to tests. See https://www.elastic.co/guide/en/logstash/current/command-line-flags.html for more information.
+
+# Write Settings Override (write_settings_override):
+This is for overriding the default flush specs on files, the WriteSettings object is available here: [WriteSettings](https://github.com/IKANOW/Aleph2/blob/master/aleph2_data_model/src/com/ikanow/aleph2/data_model/objects/data_import/DataSchemaBean.java#L659) We only overwrite 2 of the fields, "batch_max_objects" - we segment to the next file once we reach this many objects, defaults to 33554432 "batch_flush_interval" - how many seconds between flushing, defaults to 300.  During testing "batch_flush_interval" is overridden to 10s in an attempt to quickly finish the test (as you generally only need small numbers of results to test on).
+Example config:
+`{
+ "batch_flush_interval":25,
+ "batch_max_objects":3000
+}`
 
 # Global configuration
 In most cases it will not be necessary to apply global configuration, but the following fields are configurable per shared library:
@@ -62,7 +71,11 @@ non_admin_outputs: TODO
                         "config": {
                             "debug_verbosity": true,
                             "output_override": "elasticsearch",
-                            "script": "$$SCRIPT_logstash$$"
+                            "script": "$$SCRIPT_logstash$$",
+                            "write_settings_override":{
+                                 "batch_flush_interval":25,
+                                 "batch_max_objects":3000
+                            }
                         },
                         "enabled": true,
                         "library_ids_or_names": [],
