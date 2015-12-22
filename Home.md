@@ -14,8 +14,6 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 * **aleph2_external_harvest_example**: a useful template for a harvester that needs to launch an external application (in particular one that runs in Java, though this isn't necessary)
 * **aleph2_storm_samples**: a fairly functional generic Storm-based harvester that lets users launch and control Storm topologies, together with a set of "throwaway" examples of using it
 * **aleph2_flume_harvester**: an ongoing development that will likely end with a production component ... enables users to build and control Flume components and plugin code ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/FlumeHarvestTechnology:-Flume-Harvest-Component))
-* **aleph2_hadoop_harvester**: ongoing, will enable users to generate streaming or batch data from a single Hadoop job
-* **aleph2_oozie_harvester**: planned, will enabled users to orchestrate diverse ETL flows using Oooze
 * **aleph2_logstash_harvester**: an ongoing development that will likely end with a production component ... enables users to build and control multiple Logstash flows independently ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/LogstashHarvestTechnology:-Logstash-Harvest-Component))
 * **aleph2_script_harvester**: an ongoing development that will likely end with a production component ... enables users to run scripts on demand as part of Aleph2 workflows ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/ScriptHarvestTechnology:-Script-Harvest-Component))
 
