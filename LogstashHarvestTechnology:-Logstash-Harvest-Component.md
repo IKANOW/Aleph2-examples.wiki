@@ -3,6 +3,7 @@
 The Logstash Harvester enables users to configure/launch logstash jobs from v2 nodes.
 
 # Installation
+*This is most likely handled by the rpm, install*
 The Logstash Harvester requires you to install 2 logstash plugins before it will work, S3 input and WebHDFS output, these can easily be installed by navigating to your logstash folder (e.g. /opt/logstash/) and running these 2 commands:  
 `bin/plugin install logstash-input-s3`  
 `bin/plugin install logstash-output-webhdfs`  
