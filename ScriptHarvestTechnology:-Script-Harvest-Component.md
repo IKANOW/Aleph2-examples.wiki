@@ -15,7 +15,8 @@ The script harvester has a simple configuration model, it allows for 3 modes of 
      "string_key_1":"string_val_1",
      "string_key_2":"string_val_2",
      //etc, etc
-   }
+   },
+   "required_assets": ["/path/to/asset1","/path/to/asset2"]
 }
 ```
 
@@ -44,6 +45,9 @@ $A2_BUCKET_PATH - subpath to the bucket
 $A2_BUCKET_STR - string of the buckets json (so you can recreate the bucket)
 $A2_TEST_NUM_OBJECTS - if this is a test run, contains how many test objects were requested
 $A2_TEST_MAX_RUNTIME_S - if this is a test run, contains how many seconds the test should run maximally
+
+# Required Assets
+If this bucket requires additional resources that are located on some nodes (or all) you can add paths to those resources file here in a list.  The bucket will only run on nodes that can locate all these files.  This is useful if your script calls other scripts.
 
 # Global configuration
 In most cases it will not be necessary to apply global configuration, but the following fields are configurable per shared library:
