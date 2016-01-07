@@ -46,7 +46,7 @@ $A2_BUCKET_STR - string of the buckets json (so you can recreate the bucket)
 $A2_TEST_NUM_OBJECTS - if this is a test run, contains how many test objects were requested
 $A2_TEST_MAX_RUNTIME_S - if this is a test run, contains how many seconds the test should run maximally
 
-# Required Assets
+# Required Assets (required_assets)
 If this bucket requires additional resources that are located on some nodes (or all) you can add paths to those resources file here in a list.  The bucket will only run on nodes that can locate all these files.  This is useful if your script calls other scripts.
 
 # Global configuration
