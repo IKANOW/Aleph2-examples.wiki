@@ -42,9 +42,10 @@ Where:
 * ```function handle_batch_java(json_stream, len, grouping_key)```
 
    * This method must be implemented by the user (either in the script or one of the imports), and is called for each batch of objects, with the following parameters:
-      * `json_stream` - is a (java) iterator of (java) `JsonNode` (in fact `ObjectNode`s)
+      * `json_stream` - is a (java) stream of (java) `JsonNode` (in fact `ObjectNode`s) - use `.toArray()` or `.toIterator()`
+         * (An expensive but easy way to convert to a stream of JS objects would be `json_stream.map(function(m) JSON.parse(m.toString()))`)
       * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
-      * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
+      * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a (java) `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
 
    * To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
