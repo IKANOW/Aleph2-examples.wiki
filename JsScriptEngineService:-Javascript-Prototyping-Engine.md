@@ -62,7 +62,9 @@ Where:
 
 TODO
 
-# Reminder: building and editing scripts in the V1 Source Editor
+# Test harness
+
+In order to make it easier to debug JS scripts, write production level unit-tested code, etc. There is a (currently very basic) Java-based test harness available
 
 TODO
 
