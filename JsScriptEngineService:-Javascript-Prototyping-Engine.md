@@ -55,12 +55,15 @@ Where:
          * JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
          * Java `ObjectNode`, in which case it is sent (this is the fastest)
          * JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
+         * The return value is a java `Validation<BasicMessageBean, JsonNode>` meaning that on failure (`return_value.isFail()`), the error message can be accessed via `return_value.fail().message()`.
 
    * Similarly, the method
 
       *`_a2.externalEmit(bucket_full_name, json_to_promote)` will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
+         * Note that the `bucket_full_name` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
+         * The return value is a java `Validation<BasicMessageBean, JsonNode>` meaning that on failure (`return_value.isFail()`), the error message can be accessed via `return_value.fail().message()`.       
 
-TODO
+TODO more details
 
 # Test harness
 
