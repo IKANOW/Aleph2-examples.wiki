@@ -179,9 +179,37 @@ If the data is in some line-oriented token-separated format, such as CSV or TSV,
 
 ```
 {
-TODO 
+   "enabled": true|false,
+
+   "separator": string,
+   "quote_char": string,
+   "escape_char": string,
+
+   "header_fields": [ string ],
+   "ignore_regex": string,
+
+   "non_string_types": { string: string },
+   "non_string_type_map": { string: [ string ] },
+
+   "append_event_fields": [ string ]
 }
 ```
+
+Where:
+* `enabled`: if present and `false`, then this block is ignored as if it weren't present at all
+* `separator`: must be a single character, defaults to `","` - the separator token
+* `quote_char`: must be a single character, defaults to `"\""` (`"`) - can be used to quote fields that contain the seperator token
+* `escape_char`: must be a single character, defaults to `"\\"` (`\`) - will escape special characters like quotes and separators (see above)
+* `header_fields`: a list of columns/field names - the output JSON object is built up by using these fields as keys, with the value at the same index in the token-separated line. 
+   * Any value not corresponding to a header field (eg at a higher index) is discarded.
+* `ignore_regex`: a regex (must match entire string) that if it matches will result in that line being dropped. 
+   * For example if there are header/column list lines that start with `#` then `"ignore_regex": "^#.*"` could be used.
+* `non_string_types`: an optional map of strings that map the header fields to non-string types
+   * The following types are supported: `"int"`, `"long"`, `"boolean"`, `"double"`, `"hex"`, `"date"`
+   * So for example, `"non_string_types": { "test_field": "long" }` would store the the field `"test_field"` as a long in the result JSON object, eg `100` instead of `"100"`.
+* `non_string_type_map`: an alternative way of expressing `non_string_types`. In this case, the key is the type, and then the value is a list of field names
+   * Eg `non_string_type_map: { "long": [ "test_field" ] }` would be equivalent to the previous example 
+* `append_event_fields`: an optional list of fields from the Flume event header - these fields, if they exist are copied into the JSON after the CSV processing.
 
 Note that there is no Flume connector for XML, but XML can be efficiently ingested directly into the batch enrichment queue as described [here](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment---technology-overrides). This will require that an external process or harvester place it in the 'import/ready' queue.
 
