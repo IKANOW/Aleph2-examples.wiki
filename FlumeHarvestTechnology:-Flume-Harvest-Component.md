@@ -37,9 +37,10 @@ Because of its flexibility, Flume has a reasonably complicated per-bucket config
       "json": { /* see below */ },
       "csv": { /* see below */ }
 
+      "batch_schema": { /* see below */ },
+
       // (more for debugging)
-      "direct_output": [ string ],
-      "batch_schema": { /* see below */ }
+      "direct_output": [ string ]
    }
 }
 ```
@@ -123,11 +124,70 @@ The Flume agent can be configured to run the [morphlines processing pipeline](ht
 
 ### Output
 
+The output block is mandatory _unless_ basic processing is wired in and provides one of more sinks.
+
+The global output configuration is:
+
+```
+   "output": {
+      "add_time_with_name" string,   
+
+      // one of:
+      "json": { /* see below */ },
+      "csv": { /* see below */ }
+
+      "batch_schema": { /* see below */ },
+
+      // (more for debugging)
+      "direct_output": [ string ]
+   }
+
+```
+
+Where
+* If `add_time_with_name` is populated then the current time is written into the output JSON with the specified field name.
+   * If it isn't set but the temporal schema is populated and its `time_field` is set, then that field name is used as a backup
+* One of `json` and `csv` must be set. Their formats are covered below.
+* `batch_schema`: If writing into a bucket's batch queue (ie HDFS) then this schema, which is in the same format as the [generic writer configuration from the data schema](https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings#generic-writer-configuration).
+* `direct_output`: this is a set of strings. By default Flume will either write into the batch queue (HDFS) for buckets with `"master_enrichment_type": "batch"`, or into the streaming queue (Kafka) for buckets with `"master_enrichment_type": "stream"`. Instead one of more of the following fields can be specified _instead_:
+   * `"batch"`: writes into the batch queue as per the default (but regardless of `master_enrichment_type`)
+   * `"stream"`: writes into the streaming queue as per the default (but regardless of `master_enrichment_type`)
+   * `"search_index_service"`: bypasses any enrichment and writes directly into the Search Index data service (eg Elasticsearch)
+   * `"storage_service"`: bypasses any enrichment and writes directly into the Storage service (eg HDFS)
+
+If the data received from the input is already in some sort of JSON format, then the JSON format should be used:
+
+```
+{
+   "enabled": boolean,
+   "json_policy": "body"|"body_plus_headers"|"event"|"event_no_body",
+   "include_body_with_name": boolean
+}
+```
+
+Where:
+* `enabled`: if present and `false`, then this block is ignored as if it weren't present at all
+* `json_policy`: a flume Event consists of a text block, together with a map of "headers" (strings only, no complex objects). This field determines how the JSON object is constructed:
+   * `"body"`: The body is serialized into a JSON object (ie has to be in `"{ "field": value, ... }"` format); headers are discarded
+   * `"body_plus_headers"`: As above, but each header field is inserted into the serialized body object
+   * `"event"`: The headers and their values form the JSON objects. The body of the event is inserted with the fieldname given by `include_body_with_name`, or `"message"` by default).
+   * `"event_no_body"`: as above, but the body is discarded.
+
+(Note than line-separated JSON can be natively ingested by Aleph2 in batch mode, though does require a harvester or external process to place it in the `import/ready` directly)
+
+If the data is in some line-oriented token-separated format, such as CSV or TSV, then the `csv` output block should be used:
+
+```
+{
 TODO 
+}
+```
+
+Note that there is no Flume connector for XML, but XML can be efficiently ingested directly into the batch enrichment queue as described [here](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment---technology-overrides). This will require that an external process or harvester place it in the 'import/ready' queue.
 
 # Global configuration
 
-In most cases it will not be necessary to apply global configuration, but the following fields are configurable per shared library (TODO):
+In most cases it will not be necessary to apply global configuration, but the following fields are configurable per shared library:
 
 ```
 {
