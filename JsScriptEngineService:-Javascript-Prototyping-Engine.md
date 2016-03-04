@@ -41,6 +41,7 @@ Where:
 
 * ```function handle_batch_java(json_stream, len, grouping_key)```
 
+   * This script runs under the Nashorn JS engine ([developer guide](https://wiki.openjdk.java.net/display/Nashorn/Nashorn+extensions)), all of the logic is pure Javascript, but objects can either be Java or JS - each object below lists which it is, and Java object methods can be called from within the JS.
    * This method must be implemented by the user (either in the script or one of the imports), and is called for each batch of objects, with the following parameters:
       * `json_stream` - is a (java) stream of (java) `JsonNode` (in fact `ObjectNode`s) - use `.toArray()` or `.toIterator()` to convert to an array or (JSON) iterator
          * (An expensive but easy way to convert to a stream of JS objects would be `json_stream.map(function(m) JSON.parse(m.toString()))`)
