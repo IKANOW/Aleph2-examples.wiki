@@ -63,11 +63,35 @@ Where:
          * Note that the `bucket_full_name` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
          * The return value is a java `Validation<BasicMessageBean, JsonNode>` meaning that on failure (`return_value.isFail()`), the error message can be accessed via `return_value.fail().message()`.       
 
-TODO more details
+A number of other variables are accessible from the `_a2` object:
+* `_a2.context`: the (Java) `IEnrichmentModuleContext` interface that enables all interaction with the Aleph2 system
+* `_a2.config`: a native JSON object that is the job-specific configuration passed to the system
+* `_a2.bucket`: a (Java) `DataBucketBean` object that is the entire bucket being processed
+
+In addition to `_a2.emit` and `_a2.externalEmit` there are two other utility functions:
+* `_a2.to_json(java_jsonnode)`: Converts a (Java) JsonNode into a native JSON object (by ser/desr - ie this is not especially efficient).
+* `_a2.list_to_js(java_list)`: Converts a Java list into a JS list (using `Java.from` - **note** this didn't work in all cases)
+   * To create an array of native JSON we did the following (not very efficient but simple - note this places all the objects in memory so should only be done for streams of known size, otherwise the toArray can be removed to have a (java) stream of native JSON objects):
+       * `json_stream.map(function(m) { return JSON.parse(m.toString()); }).toArray()`
 
 # Test harness
 
 In order to make it easier to debug JS scripts, write production level unit-tested code, etc. There is a (currently very basic) Java-based test harness available
 
-TODO
-
+You will need the following projects imported into eclipse:
+* `aleph2_data_model` (from Aleph2 repo)
+* `aleph2_enrichment_utils` (from Aleph2-examples repo)
+   * create a directory (which is git-ignored) under `aleph2_enrichment_utils`, called `example_scripts`
+* Create a run configuration for the class `JsScriptEngineTestService` (under the package `com.ikanow.aleph2.enrichment.utils.service`, `src` folder)
+   * eg just right click and "Run as Java Application" which will error due to missing command line arguments, but can then be edited from right click and "Run Configuration..."
+* Add the following command line arguments:
+   * eg `example_scripts/test_script.js` - the script containing the `handle_batch_java` method under test
+   * eg `./example_scripts/test_in.json` - a line separated JSON file contain the stream of JSON objects that will be handled by the `handle_batch_java` method under test
+   * eg `./example_scripts/test_out_`: the prefix (including path) for the following output files:
+      * `<PREFIX>emit.json` - the JSON objects directly emitted with no grouping key
+      * `<PREFIX>group.json` - the JSON objects directly emitted with a grouping key
+      * `<PREFIX>external_emit.json` - the JSON objects externally emitted, with the field `__a2_bucket` added containing the path of the bucket to which the JSON was emitted
+   * So for example: `./example_scripts/test_script.js ./example_scripts/test_in.json ./example_scripts/test_out_ "{\"len\": 4, \"group\": { \"key\": \"test\"} }"`
+Note that not all of the `_a2` API is currently plumbed in (contact me to get things added):
+* `_a2.bucket` and `_a2.config` are not filled in
+* `_a2.global context` is not filled in
