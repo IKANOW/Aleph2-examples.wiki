@@ -92,6 +92,7 @@ You will need the following projects imported into eclipse:
       * `<PREFIX>group.json` - the JSON objects directly emitted with a grouping key
       * `<PREFIX>external_emit.json` - the JSON objects externally emitted, with the field `__a2_bucket` added containing the path of the bucket to which the JSON was emitted
    * So for example: `./example_scripts/test_script.js ./example_scripts/test_in.json ./example_scripts/test_out_ "{\"len\": 4, \"group\": { \"key\": \"test\"} }"`
+
 Note that not all of the `_a2` API is currently plumbed in (contact me to get things added):
 * `_a2.bucket` and `_a2.config` are not filled in
 * `_a2.global context` is not filled in
