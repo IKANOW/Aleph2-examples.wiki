@@ -52,6 +52,7 @@ A set of default arguments are passed in as environment variables with every scr
 * $A2_BUCKET_HDFS_PATH - path of the bucket in hdfs
 * $A2_BUCKET_PATH - subpath to the bucket
 * $A2_BUCKET_STR - string of the buckets json (so you can recreate the bucket)
+* $A2_BUCKET_SIGNATURE - The bucket's unique signature (eg used to generate Elasticsearch indexes, Kafka topics, etc)
 * $A2_TEST_NUM_OBJECTS - if this is a test run, contains how many test objects were requested
 * $A2_TEST_MAX_RUNTIME_S - if this is a test run, contains how many seconds the test should run maximally
 
