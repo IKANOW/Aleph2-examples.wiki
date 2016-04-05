@@ -2,6 +2,8 @@
 
 The Script Harvester enables users to launch bash scripts from the v2 nodes.
 
+The Script Harvester is accessible as `/app/aleph2/library/script_harvester.jar`
+
 # Security considerations
 
 Currently the script harvester is not safe for non-admin users on secure clusters. It will shortly be integrated with RBAC but in the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
