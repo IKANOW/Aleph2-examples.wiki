@@ -19,9 +19,15 @@ The script harvester has a simple configuration model, it allows for 3 modes of 
      "string_key_2":"string_val_2",
      //etc, etc
    },
-   "required_assets": ["/path/to/asset1","/path/to/asset2"]
+   "required_assets": ["/path/to/asset1","/path/to/asset2"],
+
+   "max_runtime_s": integer,
+   "watchdog_enabled": boolean
 }
 ```
+
+* `max_runtime_s`: if specified, then the script is killed after (approximately) this amount of time.
+* `watchdog_enabled`: if true (default) then every `bucket.poll_frequency` period then the script will be checked to see if it's still running and restarted if not.
 
 # Inline script (script):
 
@@ -93,3 +99,9 @@ working_dir: this location is used as the location the bash script is ran from (
                 "name": "harvester_1"
             }],
 ```
+
+# Logging
+
+The script harvester logs at `INFO` with subsystem `ScriptHarvestService` every time the script is started or restarted.
+
+Currently there is no way to retrieve the output of the process into the user logs, though this is on the roadmap.
