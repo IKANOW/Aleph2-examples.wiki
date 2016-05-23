@@ -4,6 +4,13 @@ This module enables users to write or upload javascript snippets to perform enri
 
 Currently it is only possible to access the data using the (performance optimized but occasionally ungainly) hybrid Java/JS API (See below). In the future there will also be a pure JS interface (which will be slightly slower but will enable more standard-looking/portable code).
 
+The following system logging subsystems are used (see also below under "Logging"):
+* subsysem: `JsScriptEngineService`, command: `<name>.onStageInitialize`, level: `ERROR` - _errors that occur during the initialization_.
+* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `ERROR` - _the first error to occur during runtime_
+* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `DEBUG` - _every error to occur during runtime_
+
+There is currently no bucket validation performed at launch time.
+
 # Security considerations
 
 Currently the JS prototyping engine is **not** safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
@@ -27,7 +34,8 @@ The `config` parameter has the following format:
 {
    "script": /* string, see below */
    "imports": [ /* strings, see below */ ],
-   "config": { /* object, see below */
+   "config": { /* object, see below */ },
+   "exit_on_error": true|false
 }
 ```
 
@@ -36,6 +44,7 @@ Where:
    * Note that if one of the imports defines the callback function (with a custom name, eg "handle_batch_java_DO_SOMETHING", then the script can be as simple as `var handle_batch_java = handle_batch_java_DO_SOMETHING;`)
 * The `imports` is a list of JS files that should be in the classpath, eg in a JAR specified in one of the parent `library_names_or_ids` fields. Each JS file is evaluated (before the `script` script) when the module is loaded.
 * The `config` object is an arbitrary JSON object that is available to the script via the `_a2.config` variable (see below)
+* If `exit_on_error` is `true` (defaults to `false`) then any unhandled runtime exception in the batch processing causes the job to fail and exit (depending on the processing framework it might be retried on a different node), otherwise it is logged and ignored.
 
 # Script API
 
@@ -68,12 +77,33 @@ A number of other variables are accessible from the `_a2` object:
 * `_a2.context`: the (Java) `IEnrichmentModuleContext` interface that enables all interaction with the Aleph2 system
 * `_a2.config`: a native JSON object that is the job-specific configuration passed to the system
 * `_a2.bucket`: a (Java) `DataBucketBean` object that is the entire bucket being processed
+* `_a2.logger`: a (Java) `IBucketLogger` object that provides full access to the powerful logging infrastructure (see below for details, under "Logging")
 
 In addition to `_a2.emit` and `_a2.externalEmit` there are two other utility functions:
 * `_a2.to_json(java_jsonnode)`: Converts a (Java) JsonNode into a native JSON object (by ser/desr - ie this is not especially efficient).
 * `_a2.list_to_js(java_list)`: Converts a Java list into a JS list (using `Java.from` - **note** this didn't work in all cases)
    * To create an array of native JSON we did the following (not very efficient but simple - note this places all the objects in memory so should only be done for streams of known size, otherwise the toArray can be removed to have a (java) stream of native JSON objects):
        * `json_stream.map(function(m) { return JSON.parse(m.toString()); }).toArray()`
+* `_a2_bucket_log(level, msg)` - a simple API for (relatively inefficient) logging - see below for details, under "Logging"
+
+# Logging
+
+It is possible to write centralized logs into the ES logging service. This can be done in two ways:
+* There's a simple API call `_a2_bucket_log(level, msg)` - `level` should be the Log4j2 level (don't forget to either `import` the package (`org.apache.logging.log4j.Level`) or specify the fully qualified name (eg `org.apache.logging.log4j.Level.ERROR`). The `msg` field is just a standard Java `String`.
+   * (Note: no `_a2.` at the start of the command)
+   * Alternatively, the following pre-built versions are available:
+      * `_a2.log_trace(msg)`
+      * `_a2.log_debug(msg)`
+      * `_a2.log_info(msg)`
+      * `_a2.log_warn(msg)`
+      * `_a2.log_error(msg)`
+   * (Recall that the level of the captured logs can be configured from the `management_schema.logging_schema` top level construct, see TODO)
+* For more a more complex but more powerful logging API, the full Java `IBucketLogger` ([javadocs](http://ikanow.github.io/Aleph2/2.8/index.html?com/ikanow/aleph2/data_model/interfaces/shared_services/IBucketLogger.html), [design docs](https://github.com/IKANOW/Aleph2/wiki/%28Detailed-Design%29-Aleph2-logging-overview)) can be accessed via `_a2.logger`
+   * The java API makes heavy use of "supplier" lambdas, eg `() -> "my message"`. These can be generated in the Nashorn JS engine as `function() return "my message"` (note: _no_ `{}`s).
+
+The JS API user logging comes out with `subsystem` set to `JsScriptEngineService.<enrichment_element_name>` and `command` set to `<enrichment_element_name>.handle_batch_java`, with `<enrichment_element_name>` set to `no_name` if not specified. If the full Java API is used, then the `subsystem` and `command` fields are at the discretion of the user. (Though it is recommended to use the same schema for consistency).
+
+In addition, system logging is generated as described above under "Overview".
 
 # Test harness
 
