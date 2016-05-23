@@ -41,7 +41,7 @@ The `config` parameter has the following format:
 
 Where:
 * The `script` field is a Javascript code snippet that is evaluated when the module is loaded (together with the imports, see below)
-   * Note that if one of the imports defines the callback function (with a custom name, eg "handle_batch_java_DO_SOMETHING", then the script can be as simple as `var handle_batch_java = handle_batch_java_DO_SOMETHING;`)
+   * Note that if one of the imports defines the callback function (with a custom name, eg `"handle_batch_java_DO_SOMETHING"`, then the script can be as simple as `var handle_batch_java = handle_batch_java_DO_SOMETHING;`)
 * The `imports` is a list of JS files that should be in the classpath, eg in a JAR specified in one of the parent `library_names_or_ids` fields. Each JS file is evaluated (before the `script` script) when the module is loaded.
 * The `config` object is an arbitrary JSON object that is available to the script via the `_a2.config` variable (see below)
 * If `exit_on_error` is `true` (defaults to `false`) then any unhandled runtime exception in the batch processing causes the job to fail and exit (depending on the processing framework it might be retried on a different node), otherwise it is logged and ignored.
@@ -55,7 +55,8 @@ Where:
       * `json_stream` - is a (java) stream of (java) `JsonNode` (in fact `ObjectNode`s) - use `.toArray()` or `.toIterator()` to convert to an array or (JSON) iterator
          * (An expensive but easy way to convert to a stream of JS objects would be `json_stream.map(function(m) JSON.parse(m.toString()))`)
       * `len` - may be null (if the size of the stream is unknown - this is typically the case when `grouping_key` is non-null), else is the size of `json_stream`
-      * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a (java) `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)/
+      * `grouping_key` - if this module comes immediately after a grouping stage, this is a JSON object (represented by a (java) `JsonNode`) that defines which group this is (eg reduce key in a simple map/reduce architecture)
+   * (Alternativey you can specify `handle_batch_java_record(json_stream, len, grouping_key)`, for which the only difference is that `json_stream` is the raw `Tuple2<Long, IBatchRecord>`, which lets you access the `injected` boolean and also to get the content ([IBatchRecord](http://ikanow.github.io/Aleph2/2.8/index.html?com/ikanow/aleph2/data_model/interfaces/shared_services/IBucketLogger.html)).
 
    * To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
