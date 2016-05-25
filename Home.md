@@ -33,5 +33,6 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 
 * **aleph2_example_client**: a dummy/template standalone application
 * **aleph2_example_webapp_kafka**: a sample webapp (currently not integrated with SSO) illustrating hooking Kafka up to a streaming HTTP interface
-* **aleph2_web_login**: (will likely end up with a production component) SSO login component for v1/v2 hybrid deployments
+* **aleph2_web_login**: (will likely end up with a production component) LDAP login component for v1/v2 hybrid deployments
+* **aleph2_web_sso**: (will likely end up with a production component) SSO login component for v1/v2 hybrid deployments supporting LDAP and SAML
 * **aleph2_web_utils**: (will likely end up with a production component) utility library for v2 webapps
