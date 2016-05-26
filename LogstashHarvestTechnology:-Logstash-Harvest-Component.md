@@ -12,6 +12,12 @@ The Logstash Harvester requires you to install 2 logstash plugins before it will
 
 Currently the Logstash harvester is not safe for non-admin users on secure clusters. It will shortly be integrated with RBAC but in the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
+# Logging
+
+The Logstash harvester has the following Aleph2 log types:
+* subsystem: `"LogstashHarvestService"`, command: "`test_output`", level: <from data> - when running tests, each line of Logstash log is retrieved _after the test ends_ (this will either be INFO+ or DEBUG+ depending on whether the `debug_verbosity` flah below is set). The log format is simply the native Logstash log object converted to JSON.
+   * (Note that all Logstash logging is discarded in normal mode, it's simply too verbose. Even in just test mode, it can generate GBs of log data. Some work is required to cap the logging generated.)
+
 # Bucket configuration
 
 The logstash harvester has a simple configuration:
