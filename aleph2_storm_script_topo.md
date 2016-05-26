@@ -6,6 +6,10 @@ This module enables users to build a simple Storm topology (either "in-line enri
 
 Currently the JS storm topology engine is not safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
+# Logging
+
+The Storm Script Streaming Toplogy currently has no Aleph2 logging.
+
 # How to use aleph2_storm_script_topo
 
 ### JavaScriptTopology
