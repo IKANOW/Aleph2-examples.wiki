@@ -8,6 +8,10 @@ The Script Harvester is accessible as `/app/aleph2/library/script_harvester.jar`
 
 Currently the script harvester is not safe for non-admin users on secure clusters. It will shortly be integrated with RBAC but in the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
+# Logging
+
+The script harvester currently has no Aleph2 logging.
+
 # Bucket configuration
 
 The script harvester has a simple configuration model, it allows for 3 modes of operation explained below, only 1 should be specified:
