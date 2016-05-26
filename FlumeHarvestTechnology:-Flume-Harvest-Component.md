@@ -6,6 +6,10 @@ The Flume Harvester enables users to configure the high-performance, mature, and
 
 Currently the Flume harvesters is **not** safe for non-admin users on secure clusters. It will shortly be integrated with RBAC but in the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
 
+# Logging
+
+The Flume harvester currently has no Aleph2 logging.
+
 # Bucket configuration
 
 Because of its flexibility, Flume has a reasonably complicated per-bucket configuration model. At the top level it looks like this:
