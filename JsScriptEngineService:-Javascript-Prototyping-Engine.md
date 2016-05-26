@@ -13,7 +13,7 @@ Currently the JS prototyping engine is **not** safe for non-admin users on secur
 # Logging
 
 The following system logging subsystems are used (see also below under "Logging"):
-* subsysem: `JsScriptEngineService`, command: `<name>.onStageInitialize`, level: `ERROR` - _errors that occur during the initialization_.
+* subsystem: `JsScriptEngineService`, command: `<name>.onStageInitialize`, level: `ERROR` - _errors that occur during the initialization_.
 * subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `ERROR` - _the first error to occur during runtime_
 * subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `DEBUG` - _every error to occur during runtime_
 
