@@ -4,16 +4,18 @@ This module enables users to write or upload javascript snippets to perform enri
 
 Currently it is only possible to access the data using the (performance optimized but occasionally ungainly) hybrid Java/JS API (See below). In the future there will also be a pure JS interface (which will be slightly slower but will enable more standard-looking/portable code).
 
-The following system logging subsystems are used (see also below under "Logging"):
-* subsysem: `JsScriptEngineService`, command: `<name>.onStageInitialize`, level: `ERROR` - _errors that occur during the initialization_.
-* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `ERROR` - _the first error to occur during runtime_
-* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `DEBUG` - _every error to occur during runtime_
-
 There is currently no bucket validation performed at launch time.
 
 # Security considerations
 
 Currently the JS prototyping engine is **not** safe for non-admin users on secure clusters. Full JVM based sandboxing and RBAC is on the roadmap, watch this space. In the meantime access to this enrichment engine should be restricted to admin users (by restricting the read rights of the uploaded JAR).
+
+# Logging
+
+The following system logging subsystems are used (see also below under "Logging"):
+* subsysem: `JsScriptEngineService`, command: `<name>.onStageInitialize`, level: `ERROR` - _errors that occur during the initialization_.
+* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `ERROR` - _the first error to occur during runtime_
+* subsystem: `JsScriptEngineService.<name>`, command: `<name>.onObject`, level: `DEBUG` - _every error to occur during runtime_
 
 # Configuration
 
