@@ -73,6 +73,7 @@ Where:
       *`_a2.externalEmit(bucket_full_name, json_to_promote)` will emit the specified JSON object into the input of the specified bucket (defined by its `full_name` field).
          * Note that the `bucket_full_name` referenced above should be in the bucket's root `external_emit_paths` list of paths/globs
          * The return value is a java `Validation<BasicMessageBean, JsonNode>` meaning that on failure (`return_value.isFail()`), the error message can be accessed via `return_value.fail().message()`.       
+         * _Don't forget to set the top level `allowed_external_paths` when externally emitting data objects._
 
 A number of other variables are accessible from the `_a2` object:
 * `_a2.context`: the (Java) `IEnrichmentModuleContext` interface that enables all interaction with the Aleph2 system
