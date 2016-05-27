@@ -32,7 +32,7 @@ Some of the modules in here will eventually be promoted to production "contrib" 
 
 ## Analytic job production and example modules
 
-* **aleph2_spark_script_engine**: Runs inside the Spark Analytic/Enrichment Engine (TODO link to docs) and allows Scala scripts with an Aleph2 API to be excecuted on the specified inputs. (documentation TODO)
+* **aleph2_spark_script_engine**: Runs inside the [Spark Analytic/Enrichment Engine](https://github.com/IKANOW/Aleph2/wiki/Analytics-and-enrichment-technology-overrides-(Spark)) and allows Scala scripts with an Aleph2 API to be excecuted on the specified inputs. ([documentation](https://github.com/IKANOW/Aleph2-examples/wiki/SparkScalaInterpreterTopology:-A-Scala-prototyping-engine-for-Spark))
 
 ## Applications and application examples
 
