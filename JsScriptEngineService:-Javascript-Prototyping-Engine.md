@@ -63,12 +63,14 @@ Where:
    * To promote any object (whether received/mutated/created) to the next stage of the enrichment pipeline (or output it if this is the final stage), simply call
 
       * `_a2.emit(json_to_promote)`
+      * `_a2.emit(json_to_promote, grouping_field)`
 
       * Where `json_to_promote` can be any of:
          * JS or Java string, in which case it is serialized in JSON (will error if not valid JSON)
          * Java `ObjectNode`, in which case it is sent (this is the fastest)
          * JS object, in which case it is converted into a Java `ObjectNode` (this is the slowest)
          * The return value is a java `Validation<BasicMessageBean, JsonNode>` meaning that on failure (`return_value.isFail()`), the error message can be accessed via `return_value.fail().message()`.
+      * And `grouping_field` is an object of the same types as above, and can be used in "manual grouping" situations to set the grouping key for Hadoop reduces, Spark groups etc.
 
    * Similarly, the method
 
