@@ -84,6 +84,7 @@ A number of other variables are accessible from the `_a2` object:
 * `_a2.config`: a native JSON object that is the job-specific configuration passed to the system
 * `_a2.bucket`: a (Java) `DataBucketBean` object that is the entire bucket being processed
 * `_a2.logger`: a (Java) `IBucketLogger` object that provides full access to the powerful logging infrastructure (see below for details, under "Logging")
+* `_a2_global_mapper` a (Java) `ObjectMapper` that allows (Java) JSON objects to be created, eg `_a2_global_mapper.createObjectNode()`
 
 In addition to `_a2.emit` and `_a2.externalEmit` there are two other utility functions:
 * `_a2.to_json(java_jsonnode)`: Converts a (Java) JsonNode into a native JSON object (by ser/desr - ie this is not especially efficient).
